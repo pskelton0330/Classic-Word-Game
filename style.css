@@ -86,9 +86,23 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
 }
 
 @media(max-width:600px) {
+ .game-screen .board-stage {
+  padding:0 2px;
+ }
+ .game-screen>.info {
+  margin:0;
+  min-height:24px;
+  padding:3px 6px;
+  font-size:13px;
+  line-height:18px;
+ }
+ .game-bottom {
+  padding:0 max(6px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));
+ }
  .game-bottom .rack {
-  min-height:74px;
-  padding:10px 6px;
+  order:0;
+  min-height:0;
+  padding:6px 0;
   gap:3px;
  }
  .game-bottom .rack .tile {
@@ -100,7 +114,8 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:5px;
-  padding:5px 6px;
+  order:2;
+  padding:3px 0;
  }
  .game-bottom .actions button {
   min-width:0;
@@ -120,8 +135,8 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
   display:none;
  }
  .game-bottom .controls {
-  min-height:54px;
-  padding:3px 8px;
+  order:1;
+  padding:0 0 4px;
  }
  .game-bottom .controls button,.game-bottom .exchange-panel button {
   min-width:112px;
@@ -129,7 +144,7 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
   border-radius:9px;
   font-size:17px;
  }
- .game-bottom.is-exchanging .controls {
+ .game-bottom .controls:empty,.game-bottom.is-exchanging .controls {
   display:none;
  }
  .game-bottom .exchange-panel {
@@ -154,13 +169,44 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
  }
 }
 
-@media(min-width:601px) and (orientation:landscape) and (pointer:coarse) and (max-height:500px) {
+@media(orientation:landscape) and (pointer:coarse) and (max-height:500px) {
  .game-bottom {
-  grid-template-columns:54px 80px minmax(0,1fr) 72px 54px;
+  display:grid;
+  grid-template-columns:44px 76px minmax(0,1fr) 64px 44px;
+  grid-template-rows:auto auto;
+  align-items:center;
+  gap:2px 4px;
+  padding:3px max(6px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));
+ }
+ .game-bottom .rack {
+  grid-column:3;
+  grid-row:1;
+  min-height:0;
+  padding:3px;
+  gap:2px;
  }
  .game-bottom .rack .tile {
-  width:min(48px,6vw);
+  width:min(48px,calc((100vw - 288px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)) / 7));
   font-size:26px;
+ }
+ .game-bottom .actions {
+  display:contents;
+ }
+ .game-bottom .actions [data-action="home"] {
+  grid-column:1;
+  grid-row:1;
+ }
+ .game-bottom .actions [data-action="exchange"] {
+  grid-column:2;
+  grid-row:1;
+ }
+ .game-bottom .actions [data-action="shuffle"] {
+  grid-column:4;
+  grid-row:1;
+ }
+ .game-bottom .actions [data-action="pass"] {
+  grid-column:5;
+  grid-row:1;
  }
  .game-bottom .actions button {
   min-height:44px;
@@ -174,7 +220,13 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
   display:none;
  }
  .game-bottom .controls {
-  min-height:48px;
+  grid-column:1/-1;
+  grid-row:2;
+  min-height:0;
+  padding:0;
+ }
+ .game-bottom .controls:empty {
+  display:none;
  }
  .game-bottom .controls button,.game-bottom .exchange-panel button {
   min-width:112px;
@@ -184,5 +236,28 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
  }
  .game-bottom.is-exchanging {
   grid-template-columns:minmax(0,1fr);
+ }
+ .game-bottom.is-exchanging .rack {
+  grid-column:1;
+ }
+ .game-bottom .exchange-panel {
+  grid-column:1;
+  grid-row:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 112px minmax(0,1.5fr);
+  align-items:center;
+  gap:8px;
+  padding:4px 0;
+ }
+ .game-bottom .exchange-panel p {
+  grid-column:auto;
+  width:auto;
+  margin:0;
+  color:#ffe276;
+  font-size:13px;
+  line-height:16px;
+ }
+ .game-bottom .exchange-panel button {
+  min-width:0;
  }
 }
