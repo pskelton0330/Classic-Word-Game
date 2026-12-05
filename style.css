@@ -58,3 +58,131 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
 @media(max-width:440px){.home-account form>div{flex-direction:column}.home-account form button{width:100%;padding:11px}.home-account.signed-in{padding:12px}}
 .home-account.signed-in{flex-wrap:wrap}.account-password{flex:1 0 100%;margin:2px 0 0}.account-password summary{cursor:pointer;color:#87000d;font-weight:700}.account-password form{display:grid;grid-template-columns:1fr;gap:5px;margin-top:8px}.account-password form button{justify-self:start}.home-account #home-login{display:grid;grid-template-columns:1fr;gap:5px}.home-account #home-login button{margin-top:5px}.home-auth-message{flex-basis:100%}
 .replace-warning{margin:14px 10px 0;padding:12px;border:2px solid #9d2430;border-radius:10px;background:linear-gradient(#fff5ed,#f6d8cc);color:#59352b;text-align:center}.replace-warning p{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.35}.replace-warning button{min-height:42px;margin:4px;padding:9px 13px;border:1px solid #3c7276;border-radius:8px;background:linear-gradient(#fff,#d5e8e9);color:#28565e;font-weight:800}.replace-warning .replace-confirm{border-color:#8e1723;background:linear-gradient(#bd2634,#850c17);color:#fff}.replace-warning button:focus-visible{outline:3px solid #e1a929;outline-offset:2px}
+
+/* Equal tracks keep the board square as letters and score markers appear. */
+.game-screen .board {
+ grid-template-columns:repeat(15,minmax(0,1fr));
+ grid-template-rows:repeat(15,minmax(0,1fr));
+ gap:1px;
+ padding:1px;
+ background:#86aeb5;
+}
+.game-screen .cell {
+ min-width:0;
+ min-height:0;
+ border:0;
+ border-radius:0;
+ box-shadow:none;
+ font-size:clamp(5px,calc(var(--board-size) / 38),18px);
+ line-height:1;
+}
+.game-screen .cell.tile {
+ font-size:calc(var(--board-size) / 24);
+}
+.game-screen .cell.tile small {
+ right:1px;
+ bottom:1px;
+ font-size:clamp(4px,calc(var(--board-size) / 62),11px);
+}
+
+@media(max-width:600px) {
+ .game-bottom .rack {
+  min-height:74px;
+  padding:10px 6px;
+  gap:3px;
+ }
+ .game-bottom .rack .tile {
+  width:min(60px,calc((100vw - 32px) / 7));
+  flex-shrink:0;
+  font-size:clamp(23px,6vw,30px);
+ }
+ .game-bottom .actions {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;
+  padding:5px 6px;
+ }
+ .game-bottom .actions button {
+  min-width:0;
+  min-height:48px;
+  padding:5px 3px;
+  border:1px solid #edbd6166;
+  border-radius:8px;
+  background:#ffffff0d;
+  font-size:14px;
+ }
+ .game-bottom .actions [data-action="exchange"] {
+  flex-wrap:wrap;
+  gap:2px 4px;
+  line-height:1.1;
+ }
+ .game-bottom .actions [data-action="exchange"]>span[aria-hidden] {
+  display:none;
+ }
+ .game-bottom .controls {
+  min-height:54px;
+  padding:3px 8px;
+ }
+ .game-bottom .controls button,.game-bottom .exchange-panel button {
+  min-width:112px;
+  min-height:48px;
+  border-radius:9px;
+  font-size:17px;
+ }
+ .game-bottom.is-exchanging .controls {
+  display:none;
+ }
+ .game-bottom .exchange-panel {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);
+  gap:8px;
+  padding:8px 6px;
+ }
+ .game-bottom .exchange-panel p {
+  grid-column:1/-1;
+  color:#ffe276;
+  font-size:14px;
+ }
+ .game-bottom .exchange-panel button {
+  min-width:0;
+ }
+ .game-screen .actions [data-action="dict"] {
+  min-height:40px;
+  padding:7px 10px;
+  background:linear-gradient(#e6ad2f,#bd7614);
+  font-size:14px;
+ }
+}
+
+@media(min-width:601px) and (orientation:landscape) and (pointer:coarse) and (max-height:500px) {
+ .game-bottom {
+  grid-template-columns:54px 80px minmax(0,1fr) 72px 54px;
+ }
+ .game-bottom .rack .tile {
+  width:min(48px,6vw);
+  font-size:26px;
+ }
+ .game-bottom .actions button {
+  min-height:44px;
+  padding:4px;
+  font-size:14px;
+ }
+ .game-bottom .actions [data-action="exchange"] {
+  flex-wrap:wrap;
+ }
+ .game-bottom .actions [data-action="exchange"]>span[aria-hidden] {
+  display:none;
+ }
+ .game-bottom .controls {
+  min-height:48px;
+ }
+ .game-bottom .controls button,.game-bottom .exchange-panel button {
+  min-width:112px;
+  min-height:44px;
+  border-radius:9px;
+  font-size:17px;
+ }
+ .game-bottom.is-exchanging {
+  grid-template-columns:minmax(0,1fr);
+ }
+}
