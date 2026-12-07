@@ -270,3 +270,74 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
   min-width:0;
  }
 }
+
+/* Directional light and shallow bevels give the game pieces physical depth. */
+.game-screen .board-stage,.game-screen .board-viewport {
+ background:radial-gradient(ellipse at 35% 15%,#c1dce0,#93bfc8 72%,#7daab5);
+}
+.game-screen .board {
+ background:#789fa8;
+ box-shadow:0 0 0 2px #497580,0 0 0 3px #d6e9e6,0 4px 9px #24434e66;
+}
+.game-screen .cell {
+ background:linear-gradient(145deg,#edf7f5,#cde5e8 75%,#bfdce1);
+ box-shadow:inset 0 1px 0 #ffffff99,inset 0 -1px 0 #547e8933;
+}
+.game-screen .cell.TW {
+ background:linear-gradient(145deg,#ffb24e,#f37720 55%,#ce4d0b);
+}
+.game-screen .cell.DW {
+ background:linear-gradient(145deg,#fa6670,#e02b40 55%,#b70b28);
+}
+.game-screen .cell.TL {
+ background:linear-gradient(145deg,#90e46d,#4dbb40 55%,#278d30);
+}
+.game-screen .cell.DL {
+ background:linear-gradient(145deg,#5ed9e9,#1aaecb 55%,#087fa5);
+}
+.game-screen .tile,.dictionary-screen .tile,.drag-ghost {
+ border-color:#b18a49;
+ background:linear-gradient(135deg,#fff4cd99,#d6a75655),repeating-linear-gradient(7deg,#f2dbab 0 5px,#e0c18c 6px,#fae9c2 8px);
+ color:#3c2916;
+ text-shadow:0 1px 0 #fff4cf;
+ box-shadow:inset 1px 1px 0 #fff5d9,inset -1px -2px 0 #b18749,0 2px 0 #79501f,0 3px 5px #27000766;
+}
+.game-screen .cell.tile {
+ box-shadow:inset 1px 1px 0 #fff5d9,inset -1px -1px 0 #aa7c39,0 1px 2px #30546166;
+}
+.game-bottom .rack {
+ border-color:#e6b45d88;
+ border-radius:8px;
+ background:linear-gradient(#59000c,#870014);
+ box-shadow:inset 0 3px 7px #20000699,inset 0 -2px 0 #dda64488,0 -1px 0 #f6cd7c66;
+}
+.game-bottom .actions button,.game-bottom .controls button,.game-bottom .exchange-panel button {
+ border-color:#e4ac6266;
+ background:linear-gradient(#c23940,#a11c2b 55%,#750011);
+ color:#ffebbc;
+ text-shadow:0 -1px 0 #5b0011;
+ box-shadow:inset 0 1px 0 #ffdba566,inset 0 -1px 0 #59000d,0 2px 0 #4b000d,0 3px 5px #22000655;
+}
+.game-bottom .controls .green,.game-bottom .exchange-panel .green {
+ border-color:#568725;
+ background:linear-gradient(#a0e74a,#64bd1b 55%,#3d9109);
+ color:#fff;
+ text-shadow:0 -1px 0 #3d7413;
+ box-shadow:inset 0 1px 0 #e5ff9a,inset 0 -1px 0 #36730a,0 2px 0 #2b6406,0 3px 5px #22000655;
+}
+.game-screen .actions [data-action="dict"] {
+ border-color:#f4d693;
+ background:linear-gradient(#f6cb66,#d39b32 55%,#a56818);
+ color:#fff5db;
+ text-shadow:0 -1px 0 #98651e;
+ box-shadow:inset 0 1px 0 #fff0b5,0 2px 0 #774a11,0 3px 6px #39000866;
+}
+.game-bottom button:active {
+ filter:brightness(.94);
+}
+.top,.game-screen>.bar,.game-screen>.scores {
+ box-shadow:inset 0 1px 0 #ee697266,inset 0 -2px 0 #4d000c88,0 3px 7px #28000744;
+}
+.primary,.mode,.setup-dialog,.handoff-card,.leaderboard-card,.results-winner,.results-scorecard {
+ box-shadow:inset 0 1px 0 #ffffff99,0 3px 0 #41000d,0 8px 18px #16000566;
+}
