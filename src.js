@@ -1,6 +1,6 @@
 import {VALUES,COUNTS,premiums,newBag,validateMove,scoreMove} from './engine.js';
 import {supabase} from './supabase-client.js';
-import {isSoundEnabled,toggleSound,unlockAudio,playSound} from './sound.js';
+import {isSoundEnabled,toggleSound,unlockAudio,playSound} from './sound.js?v=wood-sounds-36';
 const NWL_TWO_LETTER='AA AB AD AE AG AH AI AL AM AN AR AS AT AW AX AY BA BE BI BO BY DA DE DO ED EF EH EL EM EN ER ES ET EW EX FA FE GI GO HA HE HI HM HO ID IF IN IS IT JO KA KI LA LI LO MA ME MI MM MO MU MY NA NE NO NU OD OE OF OH OI OK OM ON OP OR OS OW OX OY PA PE PI PO QI RE SH SI SO TA TE TI TO UH UM UN UP US UT WE WO XI XU YA YE YO ZA'.split(' ');const NWL_TWO_SET=new Set(NWL_TWO_LETTER);
 const app=document.querySelector('#app'),STORE='classic-game-v2';let dict=new Set(),enableDict=new Set(),sharedWords=new Map(),authUser=null,leaderboardState={high:[],turns:[],status:'Loading shared scores'},homeAuthMessage='',sharedStatus='Connecting to the shared dictionary…',state=null,selected=null,exchangeMode=false,exchangeSelected=[],dictTab='two',selectedInitial='',boardZoom={scale:1,x:0,y:0,focus:null},pinchState=null,lastViewportOrientation=window.innerWidth>window.innerHeight?'landscape':'portrait',syncingResults=false;
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
