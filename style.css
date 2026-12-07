@@ -295,7 +295,7 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
 .game-screen .cell.DL {
  background:linear-gradient(145deg,#5ed9e9,#1aaecb 55%,#087fa5);
 }
-.game-screen .tile,.dictionary-screen .tile,.drag-ghost {
+.game-screen .tile,.game-screen .rack .tile,.dictionary-screen .tile,.drag-ghost {
  border-color:#b18a49;
  background:linear-gradient(135deg,#fff4cd99,#d6a75655),repeating-linear-gradient(7deg,#f2dbab 0 5px,#e0c18c 6px,#fae9c2 8px);
  color:#3c2916;
