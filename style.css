@@ -87,7 +87,7 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
 
 @media(max-width:600px) {
  .game-screen .board-stage {
-  padding:0 2px;
+  padding:0 max(12px,calc(env(safe-area-inset-right,0px) + 8px)) 0 max(12px,calc(env(safe-area-inset-left,0px) + 8px));
  }
  .game-screen>.info {
   margin:0;
@@ -97,7 +97,10 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
   line-height:18px;
  }
  .game-bottom {
-  padding:0 max(6px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));
+  padding-top:0;
+  padding-right:max(12px,calc(env(safe-area-inset-right,0px) + 8px));
+  padding-bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 28px);
+  padding-left:max(12px,calc(env(safe-area-inset-left,0px) + 8px));
  }
  .game-bottom .rack {
   order:0;
@@ -106,7 +109,7 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
   gap:3px;
  }
  .game-bottom .rack .tile {
-  width:min(60px,calc((100vw - 32px) / 7));
+  width:min(60px,calc((100% - 18px) / 7));
   flex-shrink:0;
   font-size:clamp(23px,6vw,30px);
  }
@@ -170,13 +173,19 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
 }
 
 @media(orientation:landscape) and (pointer:coarse) and (max-height:500px) {
+ .game-screen .board-stage {
+  padding:0 max(12px,calc(env(safe-area-inset-right,0px) + 8px)) 0 max(12px,calc(env(safe-area-inset-left,0px) + 8px));
+ }
  .game-bottom {
   display:grid;
   grid-template-columns:44px 76px minmax(0,1fr) 64px 44px;
   grid-template-rows:auto auto;
   align-items:center;
   gap:2px 4px;
-  padding:3px max(6px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));
+  padding-top:3px;
+  padding-right:max(12px,calc(env(safe-area-inset-right,0px) + 8px));
+  padding-bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 28px);
+  padding-left:max(12px,calc(env(safe-area-inset-left,0px) + 8px));
  }
  .game-bottom .rack {
   grid-column:3;
