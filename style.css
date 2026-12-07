@@ -341,3 +341,62 @@ html,body{touch-action:pan-x pan-y pinch-zoom}
 .primary,.mode,.setup-dialog,.handoff-card,.leaderboard-card,.results-winner,.results-scorecard {
  box-shadow:inset 0 1px 0 #ffffff99,0 3px 0 #41000d,0 8px 18px #16000566;
 }
+
+.sound-toggle {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:40px;
+ padding:8px 12px;
+ border:1px solid #d3b86c;
+ border-radius:9px;
+ background:linear-gradient(#a92532,#71000e);
+ color:#ffe7a1;
+ font-size:14px;
+ font-weight:700;
+ line-height:20px;
+ letter-spacing:normal;
+ box-shadow:inset 0 1px 0 #ffffff33,0 2px 3px #25000655;
+}
+.sound-toggle[aria-pressed="false"] {
+ color:#e8ced0;
+ background:linear-gradient(#77323b,#51212a);
+}
+.sound-toggle:focus-visible {
+ outline:3px solid #f5cf70;
+ outline-offset:2px;
+}
+.home-tools {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ margin:0 auto 26px;
+}
+.home-tools .help-link {
+ margin:0;
+}
+.game-screen>.bar .sound-toggle {
+ position:fixed;
+ z-index:20;
+ top:max(4px,env(safe-area-inset-top,0px));
+ left:50%;
+ transform:translateX(-50%);
+ min-height:28px;
+ padding:4px 9px;
+ font-size:12px;
+ line-height:18px;
+}
+.handoff-banner {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+.handoff-banner .sound-toggle {
+ min-height:28px;
+ padding:4px 8px;
+ font-size:12px;
+ line-height:18px;
+ text-shadow:none;
+}
